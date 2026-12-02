@@ -447,3 +447,242 @@
     transform: rotate(-12deg);
   }
 }
+
+.banner {
+  display: none;
+}
+
+/* ============================================================
+   One Piece palette: each project is a wanted poster
+
+   Drawn after the real thing: aged, mottled parchment with burnt edges and
+   a nail hole at each side; a tall slab-serif WANTED; a black-framed portrait
+   (the live capture); DEAD OR ALIVE between curled flourishes; the name where
+   the bounty goes; fine print; and the issuer's name in the corner.
+   The folder mechanics (tab, pocket, pulled sheet) are flattened to one sheet.
+   ============================================================ */
+:global(html[data-palette="onepiece"]) .folder {
+  --paper: #e0bd78;
+  --paper-light: #ecd196;
+  --paper-burn: #8a5a1e;
+  --ink: #2c1b0c;
+  --ink-soft: #5a3b1c;
+  --folder-back: var(--paper);
+  --folder-front: transparent;
+  --sheet-h: 196px;
+  rotate: -0.6deg;
+  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.4));
+}
+
+:global(html[data-palette="onepiece"]) .tab,
+:global(html[data-palette="onepiece"]) .paper,
+:global(html[data-palette="onepiece"]) .sheen {
+  display: none;
+}
+
+/* the sheet of parchment: mottled, with darker burnt edges */
+:global(html[data-palette="onepiece"]) .pocket {
+  padding: 2.3rem 1.05rem 2.8rem;
+  border-radius: 0;
+  /* torn, ragged edges down both sides and across the foot */
+  clip-path: polygon(0 3%, 1.5% 1.4%, 0.6% 6%, 2% 11%, 0.4% 17%, 1.8% 24%, 0.5% 31%, 1.6% 39%, 0.3% 47%, 1.9% 55%, 0.6% 63%, 1.7% 71%, 0.4% 79%, 1.8% 86%, 0.8% 92%, 2.4% 96.5%, 7% 98.4%, 13% 97%, 19% 99%, 26% 97.2%, 33% 98.8%, 41% 97.4%, 49% 99.2%, 57% 97.5%, 64% 98.9%, 72% 97.2%, 80% 99%, 88% 97.6%, 94% 98.8%, 98% 96%, 99.5% 91%, 98.2% 84%, 99.6% 76%, 98.3% 68%, 99.7% 60%, 98.4% 52%, 99.6% 44%, 98.2% 36%, 99.7% 28%, 98.4% 20%, 99.6% 12%, 98.5% 6%, 100% 2.5%, 100% 0, 0 0);
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' seed='4'/><feColorMatrix values='0 0 0 0 0.35  0 0 0 0 0.22  0 0 0 0 0.08  0 0 0 0.55 0'/></filter><rect width='260' height='260' filter='url(%23n)'/></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='420'><filter id='b'><feTurbulence type='fractalNoise' baseFrequency='0.012' numOctaves='4' seed='9'/><feColorMatrix values='0 0 0 0 0.45  0 0 0 0 0.28  0 0 0 0 0.08  0 0 0 1.1 -0.32'/></filter><rect width='420' height='420' filter='url(%23b)'/></svg>"),
+    radial-gradient(130% 110% at 50% 45%, var(--paper-light) 0%, var(--paper) 55%, #c79a52 100%);
+  background-blend-mode: multiply, multiply, normal;
+  box-shadow:
+    inset 0 0 0 1px rgba(90, 58, 22, 0.55),
+    inset 0 0 34px 6px rgba(120, 72, 20, 0.55),
+    inset 0 0 90px rgba(120, 72, 20, 0.22),
+    var(--shadow-md);
+  color: var(--ink);
+}
+
+/* the name, printed big across the top of the scroll */
+:global(html[data-palette="onepiece"]) .banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5em;
+  margin: 0 0 0.8rem;
+  font-family: "Alfa Slab One", Georgia, serif;
+  font-size: clamp(1.35rem, 2.3vw, 1.7rem);
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-shadow: 0 0 1px rgba(44, 27, 12, 0.6);
+  transform: scaleY(1.12);
+}
+
+/* the real heading stays for screen readers */
+:global(html[data-palette="onepiece"]) .title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* old paper: creases where it was folded, stains, scuffs */
+:global(html[data-palette="onepiece"]) .paper {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  background:
+    linear-gradient(90deg, transparent 33%, rgba(70, 40, 10, 0.32) 33.4%, rgba(255, 240, 200, 0.45) 33.9%, transparent 34.6%),
+    linear-gradient(90deg, transparent 66%, rgba(70, 40, 10, 0.26) 66.3%, rgba(255, 240, 200, 0.4) 66.8%, transparent 67.5%),
+    linear-gradient(0deg, transparent 49%, rgba(70, 40, 10, 0.3) 49.4%, rgba(255, 240, 200, 0.4) 49.9%, transparent 50.7%),
+    linear-gradient(0deg, transparent 24%, rgba(70, 40, 10, 0.22) 24.3%, transparent 25.2%),
+    radial-gradient(circle at 18% 22%, rgba(140, 80, 20, 0.35), transparent 22%),
+    radial-gradient(circle at 84% 64%, rgba(120, 66, 16, 0.38), transparent 26%),
+    radial-gradient(circle at 40% 92%, rgba(110, 60, 14, 0.3), transparent 24%);
+}
+
+/* the rolled top: a cylinder of parchment with a turned wooden knob at each end */
+:global(html[data-palette="onepiece"]) .folder::before {
+  content: "";
+  position: absolute;
+  top: -14px;
+  left: -13px;
+  right: -13px;
+  height: 36px;
+  z-index: 6;
+  border-radius: 18px / 50%;
+  background:
+    radial-gradient(circle at 38% 32%, #e48a45 0, #b9531f 45%, #6a2a0e 100%) left center / 26px 26px no-repeat,
+    radial-gradient(circle at 62% 32%, #e48a45 0, #b9531f 45%, #6a2a0e 100%) right center / 26px 26px no-repeat,
+    linear-gradient(180deg, #9a6a2a 0, #e8c985 14%, #fbefc8 38%, #f1d99c 62%, #c99a52 86%, #8a5a1e 100%) center / calc(100% - 22px) 100% no-repeat;
+  filter: drop-shadow(0 0 0.5px #5a2a0c) drop-shadow(0 4px 5px rgba(0, 0, 0, 0.35));
+}
+
+/* the red ribbon hanging out from behind the foot of the scroll */
+:global(html[data-palette="onepiece"]) .folder::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  bottom: -24px;
+  left: calc(50% - 15px);
+  width: 30px;
+  height: 56px;
+  background: linear-gradient(90deg, #8f1c10, #e2392a 40%, #c22b1c 70%, #8f1c10);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+}
+
+/* the portrait frame */
+:global(html[data-palette="onepiece"]) .sheet {
+  margin: 0;
+  height: var(--sheet-h);
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  background: rgba(255, 238, 190, 0.35);
+  box-shadow: inset 0 0 18px rgba(120, 72, 20, 0.35);
+  transform: none !important;
+}
+
+:global(html[data-palette="onepiece"]) .image {
+  filter: sepia(0.5) saturate(0.85) contrast(1.04);
+  mix-blend-mode: multiply;
+}
+
+/* the lower half of the poster */
+:global(html[data-palette="onepiece"]) .front {
+  margin-top: 0.55rem;
+  padding: 0;
+  gap: 0.3rem;
+  background: none;
+  box-shadow: none;
+  -webkit-mask: none;
+  mask: none;
+  transform: none !important;
+  text-align: center;
+  align-items: stretch;
+}
+
+/* the small print */
+:global(html[data-palette="onepiece"]) .description {
+  font-family: "Special Elite", "Courier New", monospace;
+  font-size: 0.74rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+  -webkit-line-clamp: 3;
+}
+
+/* bottom row: the link, the skills as fine print, the issuer in the corner */
+:global(html[data-palette="onepiece"]) .footer {
+  gap: 0.6rem;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 0.35rem;
+}
+
+:global(html[data-palette="onepiece"]) .link {
+  order: 0;
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--ink);
+  color: var(--ink);
+}
+
+:global(html[data-palette="onepiece"]) .skills {
+  order: 1;
+  flex: 1;
+  font-family: "Special Elite", "Courier New", monospace;
+  font-size: 0.56rem;
+  letter-spacing: 0.02em;
+  text-align: left;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+:global(html[data-palette="onepiece"]) .skill + .skill::before {
+  color: var(--ink);
+}
+
+:global(html[data-palette="onepiece"]) .footer::after {
+  content: "SAI RAM";
+  order: 2;
+  font-family: "Alfa Slab One", Georgia, serif;
+  font-size: 1.12rem;
+  letter-spacing: 0.03em;
+  color: var(--ink);
+  transform: scaleY(1.15);
+}
+
+:global(html[data-palette="onepiece"]) .folder:hover .link,
+:global(html[data-palette="onepiece"]) .folder[data-active="true"] .link {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper-light);
+  transform: rotate(45deg);
+}
+
+/* "LIVE" is a red ink stamp across a corner of the portrait */
+:global(html[data-palette="onepiece"]) .stamp {
+  top: auto;
+  bottom: 0.5rem;
+  right: 0.5rem;
+  border-color: #b3281c;
+  color: #b3281c;
+  background: rgba(236, 209, 150, 0.8);
+  opacity: 0.95;
+  transform: rotate(-10deg) scale(1);
+}
+
+:global(html[data-palette="onepiece"]) .tabIndex {
+  color: var(--ink);
+}
+
+/* a flat poster has no pulled sheet */
+:global(html[data-palette="onepiece"]) .folder[data-active="true"] .sheet,
+:global(html[data-palette="onepiece"]) .folder:hover .sheet,
+:global(html[data-palette="onepiece"]) .folder[data-active="true"] .front,
+:global(html[data-palette="onepiece"]) .folder:hover .front {
+  transform: none !important;
+}

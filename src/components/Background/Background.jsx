@@ -1,4 +1,5 @@
 import { GothamSkyline } from "./GothamSkyline";
+import { OceanWaves } from "./OceanWaves";
 import styles from "./Background.module.css";
 
 /**
@@ -18,6 +19,7 @@ export const Background = () => (
     <div className={styles.auroraMid} />
     <div className={styles.auroraLow} />
     <GothamSkyline />
+    <OceanWaves />
     <div className={styles.grain} />
     <div className={styles.vignette} />
   </div>

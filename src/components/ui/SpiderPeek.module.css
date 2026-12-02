@@ -9,7 +9,9 @@
   z-index: 40;
   width: clamp(48px, 4.5vw, 75px);
   container-type: inline-size;
-  pointer-events: none;
+  pointer-events: auto;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
   user-select: none;
   /* tucked behind the edge until he leans out */
   transform: translateX(104%);
@@ -107,5 +109,42 @@
 
   .root[data-shown="true"][data-near="true"] {
     transform: translateX(10%);
+  }
+}
+
+/* ---- tag: touching him sends him to the opposite corner (see usePeekGaze) ---- */
+.flip {
+  position: relative;
+}
+
+.root[data-instant="true"] {
+  transition: none;
+}
+
+.root[data-side="left"] {
+  right: auto;
+  left: 0;
+  transform: translateX(-104%);
+}
+
+.root[data-side="left"][data-shown="true"] {
+  transform: translateX(-4%);
+}
+
+.root[data-side="left"][data-shown="true"][data-near="true"] {
+  transform: translateX(2%);
+}
+
+.root[data-side="left"] .flip {
+  transform: scaleX(-1);
+}
+
+@media (max-width: 759px) {
+  .root[data-side="left"][data-shown="true"] {
+    transform: translateX(-22%);
+  }
+
+  .root[data-side="left"][data-shown="true"][data-near="true"] {
+    transform: translateX(-10%);
   }
 }

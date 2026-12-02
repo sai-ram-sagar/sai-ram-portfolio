@@ -1,0 +1,279 @@
+/*
+ * The One Piece hero scene: a sunny day behind the hero text. Three depths - sky (clouds), the Thousand Sunny, and two rows of sea - each parallaxing against the cursor.
+ * Sailing off as you scroll is driven by --sp (0..1); the cursor by --mx / --my (-1..1).
+ */
+.scene {
+  --mx: 0;
+  --my: 0;
+  --sp: 0;
+  position: absolute;
+  inset: 0;
+  /* no z-index / mask here: the ship must sit above the hero text so it can be clicked,
+     while sky and sea stay behind or in front by their own layers */
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* ---------- sky ---------- */
+.skyLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  /* fades into the page at the top so the scene reads as a horizon */
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 22%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 22%);
+  transform: translate(calc(var(--mx) * -10px), calc(var(--my) * -6px));
+  transition: transform 0.4s ease-out;
+}
+
+.cloud {
+  position: absolute;
+  left: 0;
+  max-width: none;
+  opacity: 0.38;
+  animation: drift linear infinite;
+  will-change: transform;
+}
+
+@keyframes drift {
+  from {
+    transform: translateX(-30vw);
+  }
+  to {
+    transform: translateX(115vw);
+  }
+}
+
+/* ---------- ship ---------- */
+.shipLayer {
+  position: absolute;
+  right: clamp(0.75rem, 3.2vw, 4rem);
+  bottom: clamp(2.6rem, 7vh, 5rem);
+  width: clamp(130px, 13vw, 215px);
+  z-index: 2;
+  /* scrolling down brings the ship towards you: it grows and drifts to the middle */
+  transform: translate(calc(var(--mx) * 8px - var(--sp) * 22vw), calc(var(--my) * 4px + var(--sp) * 70px)) scale(calc(1 + var(--sp) * 1.5));
+  transform-origin: 50% 90%;
+  opacity: calc(1 - var(--sp) * 0.55);
+  transition: transform 0.4s ease-out;
+}
+
+.sail {
+  position: relative;
+}
+
+.ship {
+  all: unset;
+  display: block;
+  position: relative;
+  width: 100%;
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.bob {
+  position: relative;
+  display: block;
+  transform-origin: 50% 85%;
+  animation: bob 5.4s ease-in-out infinite;
+}
+
+/* it rides the swell: up on the crest, nose dipping into the trough */
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1.8deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(2.2deg);
+  }
+}
+
+.shipImg {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.4));
+  user-select: none;
+}
+
+.ship:hover .shipImg {
+  filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.4)) brightness(1.06);
+}
+
+/* ---------- crew popping up on deck ---------- */
+.crew {
+  position: absolute;
+  left: 3%;
+  bottom: 38%;
+  width: 46%;
+  z-index: 3;
+  transform-origin: 50% 100%;
+  animation: pop 0.5s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+  pointer-events: none;
+}
+
+.crewImg {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.45));
+}
+
+@keyframes pop {
+  from {
+    transform: translateY(35%) scale(0.2);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+.bubble {
+  position: absolute;
+  bottom: 96%;
+  right: 25%;
+  width: max-content;
+  max-width: 12.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 14px 14px 3px 14px;
+  background: #fff4cf;
+  color: #2c1b0c;
+  font-family: var(--font-body, inherit);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.3;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+  animation: say 3.6s ease both;
+}
+
+@keyframes say {
+  0%,
+  8% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.85);
+  }
+  16%,
+  86% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------- splash at the waterline ---------- */
+.splash {
+  position: absolute;
+  left: 50%;
+  bottom: 4%;
+  width: 60%;
+  height: 20px;
+  margin-left: -30%;
+  border: 3px solid rgba(255, 255, 255, 0.85);
+  border-radius: 50%;
+  animation: splash 0.9s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes splash {
+  from {
+    transform: scale(0.4);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+/* ---------- sea ---------- */
+.sea {
+  position: absolute;
+  left: -30px;
+  right: -30px;
+  overflow: hidden;
+  filter: brightness(0.55) saturate(0.95);
+  /* the foam melts into the page's own sea below the hero */
+  -webkit-mask-image: linear-gradient(180deg, #000 0, #000 55%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0, #000 55%, transparent 100%);
+}
+
+:global(html[data-theme="light"]) .sea {
+  filter: none;
+}
+
+.seaBack {
+  bottom: clamp(1.2rem, 4vh, 3rem);
+  height: clamp(60px, 10vh, 110px);
+  z-index: 1;
+  opacity: 0.75;
+  transform: translateX(calc(var(--mx) * 12px));
+}
+
+.seaFront {
+  bottom: -2px;
+  height: clamp(70px, 12vh, 130px);
+  z-index: 2;
+  transform: translateX(calc(var(--mx) * -18px));
+}
+
+.track {
+  display: flex;
+  width: 200%;
+  height: 100%;
+  animation: run 46s linear infinite reverse;
+}
+
+.seaFront .track {
+  animation-duration: 30s;
+}
+
+.track img {
+  flex: 0 0 25%;
+  width: 25%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+.flip {
+  transform: scaleX(-1);
+}
+
+@keyframes run {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 759px) {
+  .cloud:nth-of-type(n + 3) {
+    display: none;
+  }
+
+  .bubble {
+    max-width: 9rem;
+    font-size: 0.7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cloud,
+  .bob,
+  .track {
+    animation: none;
+  }
+
+  .cloud {
+    transform: translateX(30vw);
+  }
+
+}

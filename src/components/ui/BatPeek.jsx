@@ -24,10 +24,10 @@ const EYES = [
  */
 const Peek = () => {
   const rootRef = useRef(null);
-  const shown = usePeekGaze(rootRef, { eyeY: 0.5 });
+  const { shown, side, bind } = usePeekGaze(rootRef, { eyeY: 0.5 });
 
   return (
-    <div className={styles.root} ref={rootRef} data-shown={shown} aria-hidden="true">
+    <div className={styles.root} ref={rootRef} data-shown={shown} data-side={side} aria-hidden="true" {...bind}>
       <div className={styles.head}>
         <img className={styles.body} src={peekUrl} alt="" width={ART_W} height={ART_H} draggable="false" />
         {EYES.map((eye) => (

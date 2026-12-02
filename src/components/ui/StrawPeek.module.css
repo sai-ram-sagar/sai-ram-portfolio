@@ -1,0 +1,119 @@
+/* the straw-hat boy peeking over the bottom edge: the head turns and the irises slide toward the cursor */
+.root {
+  --dx: 0;
+  --dy: 0;
+  position: fixed;
+  right: clamp(0.75rem, 4vw, 4rem);
+  /* sits on the phone tab bar when there is one */
+  bottom: calc(var(--tabbar-h, 0px) + env(safe-area-inset-bottom, 0px));
+  z-index: 40;
+  width: clamp(92px, 8.5vw, 140px);
+  container-type: inline-size;
+  pointer-events: auto;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  filter: drop-shadow(0 0 8px rgba(var(--accent-rgb), 0.3));
+  transform: translateY(104%);
+  transition: transform 900ms cubic-bezier(0.22, 1.2, 0.36, 1);
+}
+
+/* only the hat and face show; the rest of him is below the edge of the screen */
+.root[data-shown="true"] {
+  transform: translateY(33%);
+}
+
+/* the cursor is close: he pops up for a better look */
+.root[data-shown="true"][data-near="true"] {
+  transform: translateY(16%);
+  transition-duration: 380ms;
+}
+
+/*
+ * The picture is split just under the chin: the body is the lower part and never
+ * moves; the head is the upper part (with a sliver of shoulder overlapping) and
+ * pivots on that line, so nothing at the join shifts.
+ */
+.body {
+  display: block;
+  width: 100%;
+  height: auto;
+  clip-path: inset(71% 0 0 0);
+  -webkit-user-drag: none;
+}
+
+.head {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 72%;
+  transform: translate(calc(var(--dx) * 1.2cqw), calc(var(--dy) * 0.8cqw)) rotate(calc(var(--dx) * 3deg));
+  transition: transform 260ms ease-out;
+}
+
+.headImg {
+  display: block;
+  width: 100%;
+  height: auto;
+  clip-path: inset(0 0 27% 0);
+  -webkit-user-drag: none;
+}
+
+/* the shape of the whites of his eyes; the irises inside cannot escape it */
+.socket {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.iris {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: auto;
+  -webkit-user-drag: none;
+  transform: translate(calc(var(--dx) * 2.2cqw), calc(var(--dy) * 1.3cqw));
+  transition: transform 140ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root,
+  .head,
+  .iris {
+    transition: none;
+  }
+}
+
+@media print {
+  .root {
+    display: none;
+  }
+}
+
+/* phones: smaller, so he stays clear of the hero buttons */
+@media (max-width: 759px) {
+  .root {
+    width: 78px;
+    right: 0.5rem;
+  }
+}
+
+/* ---- tag: touching him sends him to the opposite corner (see usePeekGaze) ---- */
+.root[data-instant="true"] {
+  transition: none;
+}
+
+.root[data-side="left"] {
+  right: auto;
+  left: clamp(0.75rem, 4vw, 4rem);
+}
+
+@media (max-width: 759px) {
+  .root[data-side="left"] {
+    right: auto;
+    left: 0.5rem;
+  }
+}

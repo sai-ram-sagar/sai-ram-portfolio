@@ -162,6 +162,60 @@
 }
 
 /* ------------------------------------------------------------
+   One Piece palette: a small ship sails along the leading edge of the bar,
+   rocking on the swell only while the page is scrolling
+   ------------------------------------------------------------ */
+.ship {
+  display: none;
+  position: absolute;
+  bottom: -3px;
+  left: clamp(19px, calc(var(--scroll-progress, 0) * 100%), calc(100% - 19px));
+  width: 38px;
+  margin-left: -19px;
+  pointer-events: none;
+  opacity: 0;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
+  transition: opacity var(--dur-3) var(--e-out);
+}
+
+:global(html[data-palette="onepiece"][data-scrolled]) .ship {
+  display: block;
+  opacity: 1;
+}
+
+:global(html[data-palette="onepiece"]) .progress {
+  height: 3px;
+}
+
+.ship img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  transform-origin: 50% 85%;
+}
+
+.ship[data-moving] img {
+  animation: rock 0.9s ease-in-out infinite;
+}
+
+@keyframes rock {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ship[data-moving] img {
+    animation: none;
+  }
+}
+
+/* ------------------------------------------------------------
    Batman palette: the same bar, with the Batmobile driving along its
    leading edge as the page scrolls (it only shakes and glows while moving)
    ------------------------------------------------------------ */

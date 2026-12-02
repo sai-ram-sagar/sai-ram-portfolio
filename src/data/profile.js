@@ -9,18 +9,19 @@ export const profile = {
   firstName: "Sai Ram",
   fullName: "Sai Ram",
   role: "Software Developer",
+  /* shown after the role in the hero only */
+  roleTag: "Full Stack",
   specialism: "Real-Time & Geospatial Web Applications",
   stackLine: "React.js / Node.js",
   location: "Hyderabad, India",
   email: "sairam.webdev@gmail.com",
 
   /*
-   * The hero leads with the work itself. It used to reuse `summary`, which
-   * opened on platform scale (700+ stations, 6,000-10,000 calls) and printed
-   * the same sentence twice in one scroll - once here and again in About.
+   * The hero intro is about the person, not the projects: it says how I work and what I bring
+   * to a team. Project detail lives in About and Projects, so it is deliberately not repeated here.
    */
   lead:
-    "I build web applications that have to work in real time - React.js operator interfaces, Leaflet mapping workflows, and a sub-second Speech-to-Text pipeline in Node.js.",
+    "I'm a developer who stays calm when the pressure is on and curious when the problem is hard. I believe good software starts with understanding people, and I'm ready to bring that mindset to a team that wants to grow.",
 
   /*
    * About: who I am and how I work, in plain words with the technical detail

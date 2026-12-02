@@ -31,6 +31,11 @@ export const PALETTES = [
     label: "Batman",
     swatch: ["#0b0d12", "#f6cb12"],
   },
+  {
+    id: "onepiece",
+    label: "One Piece",
+    swatch: ["#07121f", "#f2c230"],
+  },
 ];
 
 export const isPalette = (id) => PALETTES.some((palette) => palette.id === id);

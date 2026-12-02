@@ -24,7 +24,7 @@
         try {
           var palette = localStorage.getItem("palette");
           /* only the palettes still offered; anything else (or nothing saved) gets Spider-Man, the default */
-          if (["classic", "violet", "spiderman", "batman"].indexOf(palette) < 0) palette = "spiderman";
+          if (["classic", "violet", "spiderman", "batman", "onepiece"].indexOf(palette) < 0) palette = "spiderman";
           document.documentElement.dataset.palette = palette;
           /* the opening animation starts from an empty screen: keep the page hidden from the first
              paint (NameIntro clears this as soon as it takes over, or after 4 seconds at most) */
@@ -66,6 +66,14 @@
         background: #05060a !important;
       }
       html[data-boot][data-palette="batman"] #boot {
+        opacity: 0 !important;
+      }
+      /* One Piece opens on deep ocean navy */
+      html[data-boot][data-palette="onepiece"],
+      html[data-boot][data-palette="onepiece"] body {
+        background: #030a14 !important;
+      }
+      html[data-boot][data-palette="onepiece"] #boot {
         opacity: 0 !important;
       }
       /* self-contained: this has to render before the stylesheet is parsed */

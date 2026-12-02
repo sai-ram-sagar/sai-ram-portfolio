@@ -4,6 +4,7 @@ import { useScrollSpy } from "../../hooks/useScrollSpy";
 import { ThemeToggle } from "../ui/ThemeToggle";
 import { PaletteMenu } from "../ui/PaletteMenu";
 import batmobileUrl from "/assets/batman/batmobile.webp?url";
+import shipUrl from "/assets/onepiece/ship.webp?url";
 import styles from "./Navbar.module.css";
 
 const LINKS = [
@@ -31,12 +32,13 @@ export const Navbar = () => {
   const activeId = useScrollSpy(SECTION_IDS);
   const crawlerRef = useRef(null);
   const batmobileRef = useRef(null);
+  const shipRef = useRef(null);
 
   /* the spider only crawls while the page is actually scrolling */
   useEffect(() => {
     let timer;
     const onScroll = () => {
-      const els = [crawlerRef.current, batmobileRef.current].filter(Boolean);
+      const els = [crawlerRef.current, batmobileRef.current, shipRef.current].filter(Boolean);
       if (!els.length) return;
       els.forEach((el) => (el.dataset.moving = ""));
       clearTimeout(timer);
@@ -144,6 +146,11 @@ export const Navbar = () => {
         {/* Batman palette only: the Batmobile drives along the same bar as you scroll */}
         <span className={styles.batmobile} ref={batmobileRef} aria-hidden="true">
           <img src={batmobileUrl} alt="" draggable="false" />
+        </span>
+
+        {/* One Piece palette only: a little sailing ship rides the leading edge of the bar */}
+        <span className={styles.ship} ref={shipRef} aria-hidden="true">
+          <img src={shipUrl} alt="" draggable="false" />
         </span>
       </header>
 

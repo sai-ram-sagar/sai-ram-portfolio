@@ -1,0 +1,25 @@
+/* the sea fills the foot of the fixed backdrop, behind all page content */
+.sea {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  /* the horizon dissolves into the sky above it */
+  -webkit-mask-image: linear-gradient(to top, #000 0%, #000 55%, transparent 100%);
+  mask-image: linear-gradient(to top, #000 0%, #000 55%, transparent 100%);
+}
+
+@media print {
+  .sea {
+    display: none;
+  }
+}
+
+/* on the parchment page the sea is a lighter wash, so the copy above it stays readable */
+:global(html[data-theme="light"]) .sea {
+  opacity: 0.55;
+}
+
+:global(html[data-theme="dark"]) .sea {
+  opacity: 0.9;
+}

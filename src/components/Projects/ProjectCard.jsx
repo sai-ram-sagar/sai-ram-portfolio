@@ -43,6 +43,10 @@ export const ProjectCard = ({
 
       <div className={styles.pocket}>
         <span className={styles.paper} aria-hidden="true" />
+        {/* One Piece poster only: the name printed across the top of the scroll */}
+        <span className={styles.banner} aria-hidden="true">
+          {title}
+        </span>
 
         <div className={styles.sheet}>
           {!ready && <span className={`skeleton ${styles.sheetSkeleton}`} aria-hidden="true" />}

@@ -7,9 +7,11 @@
   /* sits on the phone tab bar when there is one */
   bottom: calc(var(--tabbar-h, 0px) + env(safe-area-inset-bottom, 0px));
   z-index: 40;
-  width: clamp(92px, 9vw, 150px);
+  width: clamp(69px, 6.75vw, 112px);
   container-type: inline-size;
-  pointer-events: none;
+  pointer-events: auto;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
   user-select: none;
   /* hidden below the edge until he rises, then only the top of him shows */
   transform: translateY(104%);
@@ -74,4 +76,14 @@
   .root {
     display: none;
   }
+}
+
+/* ---- tag: touching him sends him to the opposite corner (see usePeekGaze) ---- */
+.root[data-instant="true"] {
+  transition: none;
+}
+
+.root[data-side="left"] {
+  right: auto;
+  left: clamp(0.75rem, 4vw, 4rem);
 }

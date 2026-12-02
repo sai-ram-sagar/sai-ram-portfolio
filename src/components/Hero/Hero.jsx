@@ -6,6 +6,7 @@ import { useImageReady } from "../../hooks/useImageReady";
 import { Button } from "../ui/Button";
 import { ResumeModal } from "../ui/ResumeModal";
 import { profile } from "../../data/profile";
+import { SeaScene } from "./SeaScene";
 import styles from "./Hero.module.css";
 
 /**
@@ -58,13 +59,16 @@ export const Hero = () => {
 
   return (
     <section className={styles.hero} id="top" ref={ref} onPointerMove={onPointerMove}>
+      <SeaScene />
       <span className={styles.pointerGlow} aria-hidden="true" />
 
       <div className={styles.inner}>
         <div className={styles.content}>
           <p className={styles.kicker} style={{ "--enter-delay": "120ms" }}>
             <span className={styles.kickerDot} aria-hidden="true" />
-            <span className={styles.kickerRole}>{profile.role}</span>
+            <span className={styles.kickerRole}>
+              {profile.role} <span aria-hidden="true">·</span> {profile.roleTag}
+            </span>
             <span className={styles.kickerSep} aria-hidden="true" />
             <span className={styles.kickerPlace}>
               <MapPin size={12} strokeWidth={2} aria-hidden="true" />

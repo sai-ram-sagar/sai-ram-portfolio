@@ -17,18 +17,21 @@ const ART_H = 521;
  */
 const Peek = () => {
   const rootRef = useRef(null);
-  const shown = usePeekGaze(rootRef, { eyeY: 0.35 });
+  const { shown, side, bind } = usePeekGaze(rootRef, { eyeY: 0.35, mirror: true });
 
   return (
-    <div className={styles.root} ref={rootRef} data-shown={shown} aria-hidden="true">
-      {/* the body stays put... */}
-      <img className={styles.body} src={peekUrl} alt="" width={ART_W} height={ART_H} draggable="false" />
-      {/* ...and only the head, with its lenses, turns toward the cursor */}
-      <div className={styles.head}>
-        <img className={styles.headImg} src={peekUrl} alt="" width={ART_W} height={ART_H} draggable="false" />
-        <span className={styles.socket} style={{ WebkitMaskImage: `url(${socketUrl})`, maskImage: `url(${socketUrl})` }}>
-          <img className={styles.lens} src={lensUrl} alt="" draggable="false" />
-        </span>
+    <div className={styles.root} ref={rootRef} data-shown={shown} data-side={side} aria-hidden="true" {...bind}>
+      {/* on the left-hand side the whole figure is mirrored, so he still peeks round the wall */}
+      <div className={styles.flip}>
+        {/* the body stays put... */}
+        <img className={styles.body} src={peekUrl} alt="" width={ART_W} height={ART_H} draggable="false" />
+        {/* ...and only the head, with its lenses, turns toward the cursor */}
+        <div className={styles.head}>
+          <img className={styles.headImg} src={peekUrl} alt="" width={ART_W} height={ART_H} draggable="false" />
+          <span className={styles.socket} style={{ WebkitMaskImage: `url(${socketUrl})`, maskImage: `url(${socketUrl})` }}>
+            <img className={styles.lens} src={lensUrl} alt="" draggable="false" />
+          </span>
+        </div>
       </div>
     </div>
   );

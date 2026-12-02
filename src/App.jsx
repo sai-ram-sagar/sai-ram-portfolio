@@ -11,8 +11,10 @@ import { Contact } from "./components/Contact/Contact";
 import { Footer } from "./components/Footer/Footer";
 import { SpiderDecor } from "./components/ui/SpiderDecor";
 import { BatDecor } from "./components/ui/BatDecor";
+import { LuffyDecor } from "./components/ui/LuffyDecor";
 import { BatPeek } from "./components/ui/BatPeek";
 import { SpiderPeek } from "./components/ui/SpiderPeek";
+import { StrawPeek } from "./components/ui/StrawPeek";
 import { NameIntro } from "./components/ui/NameIntro";
 import { useScrollReveal } from "./hooks/useScrollReveal";
 import { usePageScroll } from "./hooks/usePageScroll";
@@ -29,8 +31,10 @@ function App() {
       <Background />
       <SpiderDecor />
       <BatDecor />
+      <LuffyDecor />
       <BatPeek />
       <SpiderPeek />
+      <StrawPeek />
       <NameIntro />
       <Navbar />
       <main className={styles.main}>

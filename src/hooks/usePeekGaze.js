@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 const rand = (a, b) => a + Math.random() * (b - a);
@@ -9,16 +9,29 @@ const rand = (a, b) => a + Math.random() * (b - a);
  * "risen" into view. With nothing to follow (touch, or a still mouse) it
  * glances about on its own. `eyeY` is where the eyes sit as a share of the
  * element's height.
+ *
+ * It also plays tag: touching the mascot (hovering it with a mouse, tapping it on
+ * a phone) makes it duck out of sight and pop up again in the opposite bottom
+ * corner, and again the other way the next time. `mirror` flips the direction of
+ * `--dx` on the left side, for artwork that is itself flipped there.
+ *
+ * Returns `{ shown, side, bind }`: spread `bind` on the root element and put
+ * `data-side={side}` on it so the stylesheet can place it.
  */
-export const usePeekGaze = (rootRef, { eyeY = 0.5, delay = 1200 } = {}) => {
+export const usePeekGaze = (rootRef, { eyeY = 0.5, delay = 1200, mirror = false, startSide = "right" } = {}) => {
   const [shown, setShown] = useState(false);
+  const [side, setSide] = useState(startSide);
+  const sideRef = useRef(startSide);
+  const busy = useRef(false);
+  const timers = useRef([]);
 
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return undefined;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       const t = setTimeout(() => setShown(true), 800);
-      return () => clearTimeout(t);
+      timers.current.push(t);
+      return () => timers.current.forEach(clearTimeout);
     }
 
     let frame = 0;
@@ -26,7 +39,8 @@ export const usePeekGaze = (rootRef, { eyeY = 0.5, delay = 1200 } = {}) => {
     let wander = 0;
 
     const look = (dx, dy, near) => {
-      root.style.setProperty("--dx", dx.toFixed(3));
+      const sign = mirror && sideRef.current === "left" ? -1 : 1;
+      root.style.setProperty("--dx", (dx * sign).toFixed(3));
       root.style.setProperty("--dy", dy.toFixed(3));
       root.dataset.near = near ? "true" : "false";
     };
@@ -49,17 +63,50 @@ export const usePeekGaze = (rootRef, { eyeY = 0.5, delay = 1200 } = {}) => {
 
     window.addEventListener("pointermove", onMove, { passive: true });
     wander = window.setTimeout(idle, 3000);
-    const rise = window.setTimeout(() => setShown(true), delay);
+    timers.current.push(window.setTimeout(() => setShown(true), delay));
 
     return () => {
       window.removeEventListener("pointermove", onMove);
       cancelAnimationFrame(frame);
       clearTimeout(wander);
-      clearTimeout(rise);
+      timers.current.forEach(clearTimeout);
     };
-  }, [rootRef, eyeY, delay]);
+  }, [rootRef, eyeY, delay, mirror]);
 
-  return shown;
+  /* duck out, change corner while out of sight, and pop up on the other side */
+  const hop = useCallback(() => {
+    const root = rootRef.current;
+    if (!root || busy.current || !root.dataset.shown || root.dataset.shown !== "true") return;
+    busy.current = true;
+    setShown(false);
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const later = (fn, ms) => timers.current.push(window.setTimeout(fn, ms));
+    later(() => {
+      /* moved while hidden, with transitions off so nothing slides across the screen */
+      root.dataset.instant = "true";
+      const next = sideRef.current === "right" ? "left" : "right";
+      sideRef.current = next;
+      setSide(next);
+      later(() => {
+        delete root.dataset.instant;
+        setShown(true);
+        later(() => {
+          busy.current = false;
+        }, 700);
+      }, 90);
+    }, reduced ? 0 : 560);
+  }, [rootRef]);
+
+  const bind = {
+    onPointerEnter: (event) => {
+      if (event.pointerType === "mouse") hop();
+    },
+    onPointerDown: (event) => {
+      if (event.pointerType !== "mouse") hop();
+    },
+  };
+
+  return { shown, side, bind };
 };
 
 /** True while `<html data-palette>` equals `palette`. */
