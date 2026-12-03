@@ -58,7 +58,16 @@ const place = (node, o, width) => {
   const depth = -Math.min(a, 3) * 90;
   const turn = -Math.max(-1.5, Math.min(1.5, o)) * 9;
   node.style.transform = `translate3d(${x}px, 0, ${depth}px) rotateY(${turn}deg) scale(${scale})`;
-  node.style.filter = a < 0.01 ? "none" : `brightness(${1 - 0.16 * Math.min(a, 2)})`;
+  /* dimming by filter would re-draw the whole card on every frame of a step, so the
+     poster theme dims with an overlay whose opacity is all the compositor has to change */
+  const dim = 0.16 * Math.min(a, 2);
+  if (document.documentElement.dataset.palette === "onepiece") {
+    /* a plain element's opacity: no custom property, so no style work down the card */
+    const veil = (node.__veil ??= node.querySelector("[data-dim]"));
+    if (veil) veil.style.opacity = dim.toFixed(3);
+  } else {
+    node.style.filter = a < 0.01 ? "none" : `brightness(${1 - dim})`;
+  }
   node.style.opacity = a <= 2 ? 1 : Math.max(0, 1 - (a - 2) / 0.6);
   node.style.visibility = a > 2.65 ? "hidden" : "visible";
   node.style.zIndex = String(Math.round(100 - a * 10));

@@ -28,11 +28,13 @@ const run = (canvas) => {
 
   const resize = () => {
     W = window.innerWidth;
-    H = Math.round(window.innerHeight * 0.42);
-    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    H = Math.round(window.innerHeight * 0.34);
+    /* the swell is soft, so it is drawn at half size and scaled up: a quarter of the pixels */
+    dpr = 0.5;
     canvas.width = W * dpr;
     canvas.height = H * dpr;
     canvas.style.height = `${H}px`;
+    canvas.style.width = `${W}px`;
     light = document.documentElement.dataset.theme === "light";
     if (reduced) draw(0);
   };
@@ -69,7 +71,7 @@ const run = (canvas) => {
     const t = now / 1000;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
-    const STEP = 18;
+    const STEP = 28;
     const moonX = W * 0.72;
 
     for (let i = 0; i < LAYERS; i += 1) {
@@ -125,8 +127,12 @@ const run = (canvas) => {
     }
   };
 
+  /* 30 frames a second is plenty for a slow swell and halves the work */
+  let lastDraw = 0;
   const frame = (now) => {
     raf = requestAnimationFrame(frame);
+    if (now - lastDraw < 32) return;
+    lastDraw = now;
     draw(now);
   };
   const start = () => {

@@ -17,9 +17,9 @@
 
 /* on the parchment page the sea is a lighter wash, so the copy above it stays readable */
 :global(html[data-theme="light"]) .sea {
-  opacity: 0.55;
+  opacity: 0.3;
 }
 
 :global(html[data-theme="dark"]) .sea {
-  opacity: 0.9;
+  opacity: 0.5;
 }

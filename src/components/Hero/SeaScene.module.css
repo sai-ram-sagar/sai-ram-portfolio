@@ -19,9 +19,6 @@
   position: absolute;
   inset: 0;
   z-index: 0;
-  /* fades into the page at the top so the scene reads as a horizon */
-  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 22%);
-  mask-image: linear-gradient(180deg, transparent 0, #000 22%);
   transform: translate(calc(var(--mx) * -10px), calc(var(--my) * -6px));
   transition: transform 0.4s ease-out;
 }
@@ -30,7 +27,7 @@
   position: absolute;
   left: 0;
   max-width: none;
-  opacity: 0.38;
+  opacity: 0.2;
   animation: drift linear infinite;
   will-change: transform;
 }
@@ -199,21 +196,13 @@
   left: -30px;
   right: -30px;
   overflow: hidden;
-  filter: brightness(0.55) saturate(0.95);
-  /* the foam melts into the page's own sea below the hero */
-  -webkit-mask-image: linear-gradient(180deg, #000 0, #000 55%, transparent 100%);
-  mask-image: linear-gradient(180deg, #000 0, #000 55%, transparent 100%);
-}
-
-:global(html[data-theme="light"]) .sea {
-  filter: none;
 }
 
 .seaBack {
   bottom: clamp(1.2rem, 4vh, 3rem);
   height: clamp(60px, 10vh, 110px);
   z-index: 1;
-  opacity: 0.75;
+  opacity: 0.6;
   transform: translateX(calc(var(--mx) * 12px));
 }
 
@@ -235,17 +224,49 @@
   animation-duration: 30s;
 }
 
-.track img {
+/* the foam is pre-faded and pre-darkened in the image files, so the sea needs no mask or
+   filter; those would be redone on every frame of its movement */
+.tile {
   flex: 0 0 25%;
   width: 25%;
+  height: 100%;
+}
+
+.tile img {
+  display: block;
+  width: 100%;
   max-width: none;
   height: 100%;
-  object-fit: cover;
-  object-position: 50% 0;
+  object-fit: fill;
+}
+
+.dayImg {
+  display: none !important;
+}
+
+:global(html[data-theme="light"]) .tile .dayImg {
+  display: block !important;
+}
+
+:global(html[data-theme="light"]) .tile .nightImg {
+  display: none;
 }
 
 .flip {
   transform: scaleX(-1);
+}
+
+/* a soft veil behind the hero copy, so clouds and foam never run through the words */
+.scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(60% 75% at 24% 52%, rgba(3, 10, 20, 0.7), rgba(3, 10, 20, 0.35) 55%, transparent 100%);
+}
+
+:global(html[data-theme="light"]) .scrim {
+  background: radial-gradient(60% 75% at 24% 52%, rgba(246, 234, 205, 0.85), rgba(246, 234, 205, 0.45) 55%, transparent 100%);
 }
 
 @keyframes run {

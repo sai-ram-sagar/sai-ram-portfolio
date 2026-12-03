@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { usePaletteIs } from "../../hooks/usePeekGaze";
 import sunny from "/assets/onepiece/scene/sunny.webp?url";
 import wavesUrl from "/assets/onepiece/scene/waves.webp?url";
+import wavesDark from "/assets/onepiece/scene/waves-dark.webp?url";
 import cloud1 from "/assets/onepiece/scene/cloud1.webp?url";
 import cloud2 from "/assets/onepiece/scene/cloud2.webp?url";
 import cloud5 from "/assets/onepiece/scene/cloud5.webp?url";
@@ -99,6 +100,8 @@ const Scene = () => {
         ))}
       </div>
 
+      <span className={styles.scrim} />
+
       <div className={styles.shipLayer}>
         <div className={styles.sail}>
           <button type="button" className={styles.ship} onClick={greet} onPointerEnter={(e) => e.pointerType === "mouse" && !crew && greet()} tabIndex={-1}>
@@ -119,14 +122,20 @@ const Scene = () => {
       <div className={`${styles.sea} ${styles.seaBack}`}>
         <div className={styles.track}>
           {[0, 1, 2, 3].map((i) => (
-            <img key={i} src={wavesUrl} alt="" className={i % 2 ? styles.flip : ""} />
+            <span key={i} className={`${styles.tile} ${i % 2 === 1 ? styles.flip : ""}`}>
+              <img className={styles.dayImg} src={wavesUrl} alt="" />
+              <img className={styles.nightImg} src={wavesDark} alt="" />
+            </span>
           ))}
         </div>
       </div>
       <div className={`${styles.sea} ${styles.seaFront}`}>
         <div className={styles.track}>
           {[0, 1, 2, 3].map((i) => (
-            <img key={i} src={wavesUrl} alt="" className={i % 2 ? "" : styles.flip} />
+            <span key={i} className={`${styles.tile} ${i % 2 === 0 ? styles.flip : ""}`}>
+              <img className={styles.dayImg} src={wavesUrl} alt="" />
+              <img className={styles.nightImg} src={wavesDark} alt="" />
+            </span>
           ))}
         </div>
       </div>

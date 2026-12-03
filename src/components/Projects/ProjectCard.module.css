@@ -471,7 +471,6 @@
   --folder-front: transparent;
   --sheet-h: 196px;
   rotate: -0.6deg;
-  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.4));
 }
 
 :global(html[data-palette="onepiece"]) .tab,
@@ -545,6 +544,26 @@
     radial-gradient(circle at 40% 92%, rgba(110, 60, 14, 0.3), transparent 24%);
 }
 
+/* dimming for the cards at the sides of the ring (see place() in Projects.jsx) */
+.dim {
+  display: none;
+}
+
+:global(html[data-palette="onepiece"]) .dim {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+  background: #02060c;
+  opacity: 0;
+}
+
+/* the ring's edge fade is a mask the compositor would redo each frame; the cards' own dimming does the job */
+:global(html[data-palette="onepiece"]) .folder {
+  contain: layout style;
+}
+
 /* the rolled top: a cylinder of parchment with a turned wooden knob at each end */
 :global(html[data-palette="onepiece"]) .folder::before {
   content: "";
@@ -559,7 +578,7 @@
     radial-gradient(circle at 38% 32%, #e48a45 0, #b9531f 45%, #6a2a0e 100%) left center / 26px 26px no-repeat,
     radial-gradient(circle at 62% 32%, #e48a45 0, #b9531f 45%, #6a2a0e 100%) right center / 26px 26px no-repeat,
     linear-gradient(180deg, #9a6a2a 0, #e8c985 14%, #fbefc8 38%, #f1d99c 62%, #c99a52 86%, #8a5a1e 100%) center / calc(100% - 22px) 100% no-repeat;
-  filter: drop-shadow(0 0 0.5px #5a2a0c) drop-shadow(0 4px 5px rgba(0, 0, 0, 0.35));
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
 }
 
 /* the red ribbon hanging out from behind the foot of the scroll */

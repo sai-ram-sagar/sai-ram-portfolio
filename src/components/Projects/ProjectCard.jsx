@@ -91,6 +91,7 @@ export const ProjectCard = ({
         </div>
 
         <span className={styles.sheen} aria-hidden="true" />
+        <span className={styles.dim} data-dim aria-hidden="true" />
       </div>
     </article>
   );

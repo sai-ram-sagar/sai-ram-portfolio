@@ -195,6 +195,12 @@
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
     mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
   }
+
+  /* a mask over a moving 3D ring is redone every frame; the poster ring goes without */
+  :global(html[data-palette="onepiece"]) .stage {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
 }
 
 /* ============================================================
