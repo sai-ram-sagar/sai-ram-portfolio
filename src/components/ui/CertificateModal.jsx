@@ -1,13 +1,15 @@
 import { useEffect, useRef } from "react";
 import { X } from "lucide-react";
 import { getImageUrl } from "../../utils";
+import { Placeholder } from "./Placeholder";
 import { useImageReady } from "../../hooks/useImageReady";
 import styles from "./CertificateModal.module.css";
 
 /** Lightbox for a skill's certificate. Closes on Escape, backdrop click or button. */
 export const CertificateModal = ({ certificate, onClose }) => {
   const closeBtn = useRef(null);
-  const { ready, imageProps } = useImageReady();
+  const imageUrl = getImageUrl(certificate.imageSrc);
+  const { ready, failed, imageProps } = useImageReady(imageUrl);
 
   useEffect(() => {
     const onKeyDown = (event) => {
@@ -45,12 +47,16 @@ export const CertificateModal = ({ certificate, onClose }) => {
         </div>
         <div className={styles.imageWrap}>
           {!ready && <span className={`skeleton ${styles.imageSkeleton}`} aria-hidden="true" />}
+          {failed ? (
+            <Placeholder kind="document" label="Certificate unavailable" />
+          ) : (
           <img
             className={`${styles.image} ${ready ? styles.imageReady : ""}`}
-            src={getImageUrl(certificate.imageSrc)}
+            src={imageUrl}
             alt={`${certificate.title} certificate`}
             {...imageProps}
           />
+          )}
         </div>
       </div>
     </div>

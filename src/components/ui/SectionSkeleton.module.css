@@ -1,0 +1,112 @@
+.section {
+  position: relative;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(3.5rem, 8vw, 6.5rem) clamp(1.15rem, 2.6vw, 3rem);
+  min-height: 70vh;
+}
+
+.rule {
+  display: block;
+  height: 1px;
+  margin-bottom: 2.4rem;
+  background: var(--line-1);
+}
+
+.head {
+  display: grid;
+  gap: 0.8rem;
+  margin-bottom: 2.4rem;
+}
+
+.eyebrow {
+  width: 140px;
+  height: 22px;
+  border-radius: 999px;
+}
+
+.title {
+  width: min(560px, 85%);
+  height: 40px;
+}
+
+.short {
+  width: min(340px, 55%);
+}
+
+.bar {
+  display: block;
+  height: 16px;
+  width: 100%;
+}
+
+.bar:nth-child(3n) {
+  width: 70%;
+}
+
+.lines {
+  display: grid;
+  gap: 0.8rem;
+  max-width: 640px;
+  flex: 1;
+}
+
+.body.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.4rem;
+}
+
+.card {
+  display: block;
+  height: 300px;
+  border-radius: var(--r-md, 14px);
+}
+
+.body.list {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.row {
+  display: block;
+  height: 110px;
+  border-radius: var(--r-md, 14px);
+}
+
+.body.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.chip {
+  display: block;
+  width: 108px;
+  height: 36px;
+  border-radius: 999px;
+}
+
+.body.form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.panel {
+  display: block;
+  flex: 1 1 320px;
+  height: 260px;
+  border-radius: var(--r-md, 14px);
+}
+
+.footer {
+  height: 96px;
+  border-radius: 0;
+}
+
+@media (max-width: 759px) {
+  .card {
+    height: 240px;
+  }
+}

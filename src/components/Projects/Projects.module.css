@@ -237,7 +237,7 @@
 /* a 28px hit area around a small mark */
 .dot {
   position: relative;
-  width: 20px;
+  width: 24px;
   height: 28px;
   padding: 0;
   background: none;

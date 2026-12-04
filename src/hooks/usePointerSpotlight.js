@@ -21,6 +21,9 @@ export const usePointerSpotlight = () => {
       const rect = node.getBoundingClientRect();
       node.style.setProperty("--px", `${clientX - rect.left}px`);
       node.style.setProperty("--py", `${clientY - rect.top}px`);
+      /* the same position as -1..1 across the element, for parallax that wants plain numbers */
+      node.style.setProperty("--nx", (((clientX - rect.left) / rect.width) * 2 - 1).toFixed(3));
+      node.style.setProperty("--ny", (((clientY - rect.top) / rect.height) * 2 - 1).toFixed(3));
     });
   }, []);
 

@@ -1,0 +1,25 @@
+.ph {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: var(--color-text-muted, currentColor);
+  background:
+    repeating-linear-gradient(135deg, transparent 0 9px, var(--glass-2) 9px 10px),
+    var(--glass-1, var(--glass-2));
+}
+
+.round {
+  border-radius: 50%;
+}
+
+.glyph {
+  width: 32%;
+  max-width: 64px;
+  min-width: 16px;
+  height: auto;
+  aspect-ratio: 1;
+  opacity: 0.45;
+}

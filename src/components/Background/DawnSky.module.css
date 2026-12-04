@@ -1,0 +1,137 @@
+/* all of these sit in the fixed backdrop, behind the page, and never take a click */
+.dawn {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background: linear-gradient(to top, rgba(255, 138, 58, 0.12), rgba(255, 176, 96, 0.05) 38%, transparent 72%);
+}
+
+:global(html[data-theme="light"]) .dawn {
+  background: linear-gradient(to top, rgba(255, 190, 110, 0.16), rgba(255, 214, 150, 0.07) 40%, transparent 72%);
+}
+
+.sun {
+  position: absolute;
+  left: 58%;
+  bottom: 0;
+  width: min(46vmax, 640px);
+  aspect-ratio: 1;
+  margin-bottom: min(-23vmax, -320px);
+  border-radius: 50%;
+  opacity: 0.15;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255, 224, 140, 0.85), rgba(255, 170, 80, 0.35) 55%, transparent);
+  will-change: translate, opacity;
+}
+
+.map {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 300vh;
+  pointer-events: none;
+  will-change: translate;
+}
+
+.map svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: rgba(242, 194, 48, 0.07);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.map svg * {
+  vector-effect: non-scaling-stroke;
+}
+
+.route {
+  stroke-width: 2px;
+  stroke-dasharray: 2 9;
+  stroke: rgba(242, 194, 48, 0.12);
+}
+
+.x {
+  stroke: rgba(224, 74, 58, 0.2);
+  stroke-width: 3px;
+}
+
+:global(html[data-theme="light"]) .map svg {
+  stroke: rgba(120, 80, 30, 0.09);
+}
+
+:global(html[data-theme="light"]) .route {
+  stroke: rgba(120, 80, 30, 0.15);
+}
+
+.marker {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 44px;
+  opacity: 0.12;
+  pointer-events: none;
+  will-change: translate;
+}
+
+.boat {
+  display: block;
+  width: 100%;
+  fill: #5b4a36;
+  animation: rock 6s ease-in-out infinite;
+}
+
+.boat .mast {
+  fill: none;
+  stroke: #5b4a36;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.boat .wake {
+  fill: rgba(255, 255, 255, 0.7);
+}
+
+:global(html[data-theme="dark"]) .boat {
+  fill: #d8c8a8;
+}
+
+:global(html[data-theme="dark"]) .boat .mast {
+  stroke: #d8c8a8;
+}
+
+@keyframes rock {
+  50% {
+    rotate: 2.5deg;
+    translate: 0 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boat {
+    animation: none;
+  }
+}
+
+@media (max-width: 759px) {
+  .map,
+  .marker {
+    display: none;
+  }
+}
+
+@media print {
+  .dawn,
+  .sun,
+  .map,
+  .marker {
+    display: none;
+  }
+}

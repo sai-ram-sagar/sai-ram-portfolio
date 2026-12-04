@@ -901,3 +901,56 @@
     background-position: 0% 50%;
   }
 }
+
+/* One Piece: the rings around the portrait sit at different depths, so they slide against the
+   photo (and each other) as it leans towards the cursor */
+:global(html[data-palette="onepiece"]) .ring,
+:global(html[data-palette="onepiece"]) .ringGlow {
+  translate: calc(var(--tilt-x, 0) * -12px) calc(var(--tilt-y, 0) * -10px);
+  transition: translate 0.35s ease-out;
+}
+
+:global(html[data-palette="onepiece"]) .orbit {
+  translate: calc(var(--tilt-x, 0) * -24px) calc(var(--tilt-y, 0) * -20px);
+  transition: translate 0.35s ease-out;
+}
+
+:global(html[data-palette="onepiece"]) .ripple {
+  translate: calc(var(--tilt-x, 0) * 8px) calc(var(--tilt-y, 0) * 6px);
+  transition: translate 0.35s ease-out;
+}
+
+/* what is on the desk right now */
+.currently {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  color: var(--color-text-muted);
+}
+
+.currentlyDot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #3ddc84;
+  box-shadow: 0 0 0 0 rgba(61, 220, 132, 0.5);
+  animation: currentlyPulse 2.4s ease-out infinite;
+}
+
+@keyframes currentlyPulse {
+  70%,
+  100% {
+    box-shadow: 0 0 0 7px rgba(61, 220, 132, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .currentlyDot {
+    animation: none;
+  }
+}

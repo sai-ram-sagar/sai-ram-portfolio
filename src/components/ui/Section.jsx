@@ -45,6 +45,7 @@ export const Section = ({
           id={`${id}-title`}
           className={`${styles.title} ${oneLineTitle ? styles.titleOneLine : ""}`}
           data-reveal="mask"
+          data-px="title"
         >
           <span>{title}</span>
         </h2>

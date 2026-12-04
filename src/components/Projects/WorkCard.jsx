@@ -1,4 +1,6 @@
-import { AudioLines, Navigation } from "lucide-react";
+import { useState } from "react";
+import { AudioLines, BookOpen, Navigation } from "lucide-react";
+import { CaseStudyModal } from "./CaseStudyModal";
 import { SpotlightCard } from "../ui/SpotlightCard";
 import { DfrVisual } from "./DfrVisual";
 import { SttVisual } from "./SttVisual";
@@ -17,6 +19,7 @@ const SCENES = { dfr: DfrVisual, stt: SttVisual };
 export const WorkCard = ({ project, delay = 0 }) => {
   const Icon = ICONS[project.icon];
   const Scene = SCENES[project.scene];
+  const [open, setOpen] = useState(false);
 
   return (
     <SpotlightCard
@@ -48,6 +51,14 @@ export const WorkCard = ({ project, delay = 0 }) => {
           <li key={highlight}>{highlight}</li>
         ))}
       </ul>
+
+      {project.caseStudy && (
+        <button type="button" className={styles.study} onClick={() => setOpen(true)}>
+          <BookOpen size={15} strokeWidth={1.8} aria-hidden="true" />
+          Read case study
+        </button>
+      )}
+      {open && <CaseStudyModal project={project} onClose={() => setOpen(false)} />}
 
       <ul className={styles.stack} aria-label="Technologies used">
         {project.stack.map((tech) => (

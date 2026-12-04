@@ -4,6 +4,7 @@ import { getImageUrl } from "../../utils";
 import { usePointerSpotlight } from "../../hooks/usePointerSpotlight";
 import { useImageReady } from "../../hooks/useImageReady";
 import { Button } from "../ui/Button";
+import { Placeholder } from "../ui/Placeholder";
 import { ResumeModal } from "../ui/ResumeModal";
 import { profile } from "../../data/profile";
 import { SeaScene } from "./SeaScene";
@@ -18,7 +19,8 @@ import styles from "./Hero.module.css";
  */
 export const Hero = () => {
   const { ref, onPointerMove } = usePointerSpotlight();
-  const { ready: portraitReady, imageProps } = useImageReady();
+  const portraitSrc = getImageUrl("hero/portfolio-image-round-web.webp");
+  const { ready: portraitReady, failed: portraitFailed, imageProps } = useImageReady(portraitSrc);
   const [resumeOpen, setResumeOpen] = useState(false);
   const tiltRef = useRef(null);
 
@@ -101,6 +103,10 @@ export const Hero = () => {
           <p className={styles.lead} style={{ "--enter-delay": "520ms" }}>
             {profile.lead}
           </p>
+          <p className={styles.currently} style={{ "--enter-delay": "560ms" }}>
+            <span className={styles.currentlyDot} aria-hidden="true" />
+            Currently: {profile.currently}
+          </p>
 
           <div className={styles.actions} style={{ "--enter-delay": "600ms" }}>
             <Button as="a" href={`mailto:${profile.email}`} icon={Mail} iconSide="left">
@@ -149,15 +155,21 @@ export const Hero = () => {
             {!portraitReady && (
               <span className={`skeleton ${styles.portraitSkeleton}`} aria-hidden="true" />
             )}
+            {portraitFailed ? (
+              <span className={styles.portrait} style={{ opacity: 1, display: "block" }}>
+                <Placeholder kind="portrait" round label="Portrait unavailable" />
+              </span>
+            ) : (
             <img
               className={`${styles.portrait} ${portraitReady ? styles.portraitReady : ""}`}
-              src={getImageUrl("hero/portfolio-image-round-web.png")}
+              src={portraitSrc}
               alt={`Portrait of ${profile.fullName}`}
               width="900"
               height="900"
               decoding="async"
               {...imageProps}
             />
+            )}
             <span className={styles.shine} aria-hidden="true" />
           </div>
           <span className={`${styles.tick} ${styles.tickTL}`} aria-hidden="true" />

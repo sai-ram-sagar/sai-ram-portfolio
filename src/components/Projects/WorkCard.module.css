@@ -165,3 +165,31 @@
     border-color: var(--line-2);
   }
 }
+
+/* ---------- case study button ---------- */
+.study {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  align-self: flex-start;
+  margin-top: var(--sp-4);
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  background: var(--glass-2);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: background var(--dur-3, 0.2s) ease, border-color var(--dur-3, 0.2s) ease;
+}
+
+.study:hover {
+  background: var(--glass-3);
+  border-color: var(--line-3);
+}
+
+.study:focus-visible {
+  outline: 2px solid var(--color-accent, currentColor);
+  outline-offset: 2px;
+}

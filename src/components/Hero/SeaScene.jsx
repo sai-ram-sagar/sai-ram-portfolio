@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { usePaletteIs } from "../../hooks/usePeekGaze";
 import sunny from "/assets/onepiece/scene/sunny.webp?url";
 import wavesUrl from "/assets/onepiece/scene/waves.webp?url";
@@ -6,10 +6,6 @@ import wavesDark from "/assets/onepiece/scene/waves-dark.webp?url";
 import cloud1 from "/assets/onepiece/scene/cloud1.webp?url";
 import cloud2 from "/assets/onepiece/scene/cloud2.webp?url";
 import cloud5 from "/assets/onepiece/scene/cloud5.webp?url";
-import luffy from "/assets/onepiece/scene/luffy-stand.webp?url";
-import zoro from "/assets/onepiece/scene/zoro.webp?url";
-import sanji from "/assets/onepiece/scene/sanji.webp?url";
-import luffySit from "/assets/onepiece/scene/luffy-sit.webp?url";
 import styles from "./SeaScene.module.css";
 
 /* top (% of the scene), width (rem), seconds to cross. Each one starts partway along its
@@ -25,19 +21,8 @@ const CLOUD_ROWS = [
 ];
 const CLOUDS = CLOUD_ROWS.map((c, i) => ({ ...c, d: -(c.t * i) / CLOUD_ROWS.length }));
 
-/* who pops up on deck, and what they say */
-const CREW = [
-  { src: luffy, name: "Luffy", line: "I'm gonna be King of the Pirates!" },
-  { src: zoro, name: "Zoro", line: "Don't get lost on the way to my portfolio." },
-  { src: sanji, name: "Sanji", line: "Dinner is served. Projects are below!" },
-  { src: luffySit, name: "Luffy", line: "Shishishi! Set sail with me!" },
-];
-
 const Scene = () => {
   const sceneRef = useRef(null);
-  const hideTimer = useRef(0);
-  const [crew, setCrew] = useState(null);
-  const [splash, setSplash] = useState(0);
 
   /* the sea answers the cursor (parallax), the scroll (the ship comes
      forward) - all through custom properties, written once a frame */
@@ -74,18 +59,6 @@ const Scene = () => {
     };
   }, []);
 
-  useEffect(() => () => clearTimeout(hideTimer.current), []);
-
-  const greet = () => {
-    setCrew((cur) => {
-      const i = cur ? (cur.i + 1) % CREW.length : 0;
-      return { ...CREW[i], i, key: Date.now() };
-    });
-    setSplash((n) => n + 1);
-    clearTimeout(hideTimer.current);
-    hideTimer.current = setTimeout(() => setCrew(null), 3600);
-  };
-
   return (
     <div className={styles.scene} ref={sceneRef} aria-hidden="true">
       <div className={styles.skyLayer}>
@@ -104,18 +77,11 @@ const Scene = () => {
 
       <div className={styles.shipLayer}>
         <div className={styles.sail}>
-          <button type="button" className={styles.ship} onClick={greet} onPointerEnter={(e) => e.pointerType === "mouse" && !crew && greet()} tabIndex={-1}>
+          <span className={styles.ship}>
             <span className={styles.bob}>
-              {crew && (
-                <span className={styles.crew} key={crew.key}>
-                  <img src={crew.src} alt="" className={styles.crewImg} />
-                  <span className={styles.bubble}>{crew.line}</span>
-                </span>
-              )}
               <img className={styles.shipImg} src={sunny} alt="" draggable="false" />
             </span>
-          </button>
-          {splash > 0 && <span className={styles.splash} key={splash} />}
+          </span>
         </div>
       </div>
 

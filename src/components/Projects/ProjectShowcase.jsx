@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { BookOpen } from "lucide-react";
+import { CaseStudyModal } from "./CaseStudyModal";
 import { DfrVisual } from "./DfrVisual";
 import { ErssVisual } from "./ErssVisual";
 import { SttVisual } from "./SttVisual";
@@ -20,6 +22,7 @@ const pad = (n) => String(n).padStart(2, "0");
  */
 export const ProjectShowcase = ({ items }) => {
   const [active, setActive] = useState(items[0]?.id);
+  const [study, setStudy] = useState(null);
 
   /* the section crossing the middle of the viewport is the active one */
   useEffect(() => {
@@ -116,6 +119,12 @@ export const ProjectShowcase = ({ items }) => {
                       </li>
                     ))}
                   </ul>
+                  {project.caseStudy && (
+                    <button type="button" className={styles.study} onClick={() => setStudy(project)}>
+                      <BookOpen size={15} strokeWidth={1.8} aria-hidden="true" />
+                      Read case study
+                    </button>
+                  )}
                 </div>
               </div>
             </header>
@@ -126,6 +135,7 @@ export const ProjectShowcase = ({ items }) => {
           </section>
         );
       })}
+      {study && <CaseStudyModal project={study} onClose={() => setStudy(null)} />}
     </div>
   );
 };

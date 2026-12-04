@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { Download, ExternalLink, X } from "lucide-react";
+import { Placeholder } from "./Placeholder";
 import { useImageReady } from "../../hooks/useImageReady";
 import resumePdf from "/assets/resume/Sai_Ram_Sagar_Resume.pdf?url";
 import resumePreview from "/assets/resume/resume-preview.png?url";
@@ -19,7 +20,7 @@ const FILE_NAME = "Sai_Ram_Sagar_Resume.pdf";
 /** Resume preview. Closes on Escape, backdrop click or button. */
 export const ResumeModal = ({ onClose }) => {
   const closeBtn = useRef(null);
-  const { ready, imageProps } = useImageReady();
+  const { ready, failed, imageProps } = useImageReady(resumePreview);
 
   useEffect(() => {
     const opener = document.activeElement;
@@ -87,6 +88,9 @@ export const ResumeModal = ({ onClose }) => {
         <div className={styles.desk}>
           <div className={styles.page}>
             {!ready && <span className={`skeleton ${styles.pageSkeleton}`} aria-hidden="true" />}
+            {failed ? (
+              <Placeholder kind="document" label="Resume preview unavailable" />
+            ) : (
             <img
               className={`${styles.image} ${ready ? styles.imageReady : ""}`}
               src={resumePreview}
@@ -95,6 +99,7 @@ export const ResumeModal = ({ onClose }) => {
               height="2200"
               {...imageProps}
             />
+            )}
           </div>
         </div>
       </div>

@@ -6,13 +6,13 @@
  * originals - into the deployed bundle. Listing only what the site actually
  * renders keeps the deploy small.
  *
- * The hero uses portfolio-image-round-web.png: the same photo as
+ * The hero uses portfolio-image-round-web.webp: the same photo as
  * portfolio-image-round.png, resized to 900px and re-encoded (5 MB -> 149 KB).
  * The original stays in assets/hero/ untouched as the master copy.
  */
 const assets = import.meta.glob(
   [
-    "/assets/hero/portfolio-image-round-web.png",
+    "/assets/hero/portfolio-image-round-web.webp",
     "/assets/projects/*.png",
     "/assets/skills/*.png",
     "/assets/extraSkills/*.png",

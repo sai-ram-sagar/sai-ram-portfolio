@@ -20,6 +20,9 @@ export const profile = {
    * The hero intro is about the person, not the projects: it says how I work and what I bring
    * to a team. Project detail lives in About and Projects, so it is deliberately not repeated here.
    */
+  /* one honest line on what is on the desk right now (the DFR project is marked In progress in work.js) */
+  currently: "Building the Drone as First Responder mission planner",
+
   lead:
     "I'm a developer who stays calm when the pressure is on and curious when the problem is hard. I believe good software starts with understanding people, and I'm ready to bring that mindset to a team that wants to grow.",
 

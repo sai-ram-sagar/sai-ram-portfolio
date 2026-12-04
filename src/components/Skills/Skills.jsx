@@ -1,3 +1,4 @@
+import { useImageReady } from "../../hooks/useImageReady";
 import { useState } from "react";
 import {
   AudioLines,
@@ -20,6 +21,19 @@ import styles from "./Skills.module.css";
 const ICONS = { LayoutDashboard, Server, Radio, Map: MapIcon, AudioLines, Wrench };
 
 const certificateByTitle = new Map(certificates.map((cert) => [cert.title, cert]));
+
+/* a chip's logo; when it is missing or fails, a dummy tile with the skill's initial stands in */
+const ChipIcon = ({ className, src, name }) => {
+  const { failed, imageProps } = useImageReady(src);
+  if (failed) {
+    return (
+      <span className={className} aria-hidden="true" style={{ display: "inline-grid", placeItems: "center", borderRadius: 4, background: "var(--glass-3)", fontSize: 10, fontWeight: 600, lineHeight: 1 }}>
+        {name.charAt(0).toUpperCase()}
+      </span>
+    );
+  }
+  return <img className={className} src={src} alt="" loading="lazy" width="16" height="16" {...imageProps} />;
+};
 
 export const Skills = () => {
   const [certificate, setCertificate] = useState(null);
@@ -62,14 +76,7 @@ export const Skills = () => {
                   const inner = (
                     <>
                       {item.logo && (
-                        <img
-                          className={styles.chipIcon}
-                          src={getImageUrl(item.logo)}
-                          alt=""
-                          loading="lazy"
-                          width="16"
-                          height="16"
-                        />
+                        <ChipIcon className={styles.chipIcon} src={getImageUrl(item.logo)} name={item.name} />
                       )}
                       {item.name}
                       {cert && (

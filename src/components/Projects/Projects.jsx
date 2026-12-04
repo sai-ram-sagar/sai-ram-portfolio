@@ -345,6 +345,7 @@ export const Projects = () => {
 
         <div
           className={styles.stage}
+          data-px="stage"
           ref={stageRef}
           role="group"
           aria-roledescription="carousel"

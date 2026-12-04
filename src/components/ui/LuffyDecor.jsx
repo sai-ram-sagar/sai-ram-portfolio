@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import topUrl from "/assets/onepiece/luffy-hang-top.webp?url";
-import armUrl from "/assets/onepiece/luffy-hang-arm.webp?url";
+import rodUrl from "/assets/onepiece/luffy-hang-rod.webp?url";
 import bodyUrl from "/assets/onepiece/luffy-hang-body.webp?url";
 import { usePaletteIs } from "../../hooks/usePeekGaze";
 import styles from "./LuffyDecor.module.css";
@@ -15,8 +15,13 @@ const EXTRA_MS = 5000; // every click keeps him here 5 s longer
 const WHEE_LEAD_MS = 1300; // he says "Whee!" this long before going
 const FUN_LINES = ["Shishishi! Nice to meet you!", "Hire him, he's a great nakama!", "His projects are an adventure!"];
 
-const findAnims = (root, key) =>
-  root.getAnimations({ subtree: true }).filter((a) => (a.animationName || "").includes(key));
+/* the lowering is three animations that must stay in step: he drops in, the arm lengthens, and
+   the body follows the arm down. They share one timeline, so they are paused and moved together */
+const LOWERING = ["drop", "stretch", "lower"];
+const findAnims = (root, keys) =>
+  root
+    .getAnimations({ subtree: true })
+    .filter((a) => [].concat(keys).some((key) => (a.animationName || "").includes(key)));
 
 /* One visit: he lowers himself by stretching his arm, greets you, and can be clicked. */
 const Hanging = () => {
@@ -69,7 +74,7 @@ const Hanging = () => {
 
   const climb = () => {
     if (!root.current) return;
-    findAnims(root.current, "drop").forEach((a) => {
+    findAnims(root.current, LOWERING).forEach((a) => {
       a.currentTime = DROP_DELAY_MS + DROP_MS * CLIMB_AT;
       a.play();
     });
@@ -98,7 +103,7 @@ const Hanging = () => {
     if (!el || leaving.current) return;
     setTouched(true);
     clearTimeout(timers.current.clickMe);
-    findAnims(el, "drop").forEach((a) => a.pause());
+    findAnims(el, LOWERING).forEach((a) => a.pause());
     findAnims(el, "bubble").forEach((a) => a.cancel());
 
     clicks.current += 1;
@@ -133,9 +138,11 @@ const Hanging = () => {
           <div className={styles.rubber}>
             <div className={`${styles.figure} ${touched ? "" : styles.beckon}`} onClick={onPlay}>
               <img className={styles.top} src={topUrl} alt="" draggable="false" />
-              {/* the arm is a slice of the artwork that stretches, so he lowers himself like rubber */}
-              <img className={styles.arm} src={armUrl} alt="" draggable="false" />
+              {/* a straight length of rubber: one row of the arm, scaled down its length, so it stays
+                  straight at any stretch and only needs a transform to animate */}
+              <img className={styles.arm} src={rodUrl} alt="" draggable="false" />
               <div className={styles.bodyWrap}>
+                <span className={styles.glow} />
                 <span className={styles.bubble}>{"Hi, I'm Sai Ram's guide!"}</span>
                 {say && (
                   <span key={say.id} className={styles.say}>

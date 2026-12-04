@@ -131,3 +131,84 @@
     transform: none;
   }
 }
+
+/* ---------- under the hood ---------- */
+.quality {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(1.8rem, 4vw, 2.8rem) clamp(1.15rem, 2.6vw, 3rem) 0;
+  display: grid;
+  gap: 1.1rem;
+}
+
+.qTitle {
+  font-family: var(--font-mono);
+  font-size: var(--fs-eyebrow);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.qRuns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0.9rem;
+}
+
+.qRun {
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--line-1);
+  border-radius: var(--r-md);
+  background: var(--glass-1);
+}
+
+.qDevice {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.qScores {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.4rem;
+}
+
+.qScores li {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.qScores b {
+  font-size: 1.45rem;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.qScores span {
+  font-size: 0.66rem;
+  color: var(--color-text-muted);
+}
+
+.qMeta {
+  margin-top: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--color-text-muted);
+}
+
+.qFacts {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.qNote {
+  font-size: 0.7rem;
+  color: var(--color-text-muted);
+  opacity: 0.8;
+}

@@ -18,6 +18,22 @@ export const work = [
     stack: ["React.js", "Node.js", "Express.js", "REST APIs", "Leaflet", "Geospatial Data"],
     icon: "Navigation",
     scene: "dfr",
+    caseStudy: {
+      context:
+        "Operators needed a repeatable way to plan a drone's flight instead of drawing a route from scratch every time an incident came in.",
+      role: "Built the Flight Hub and helped shape mission planning, drone assignment, dispatch integration and map visualisation.",
+      flow: [
+        { label: "Operator", detail: "plots the route" },
+        { label: "Flight Hub", detail: "React.js + Leaflet waypoints" },
+        { label: "Saved mission", detail: "reusable, predefined" },
+        { label: "Dispatch", detail: "drone assignment and integration" },
+      ],
+      results: [
+        { value: "Any", label: "number of waypoints, limited only by battery" },
+        { value: "Live", label: "path drawing as waypoints are edited" },
+        { value: "Reuse", label: "missions saved and run again" },
+      ],
+    },
   },
   {
     id: "stt",
@@ -34,6 +50,23 @@ export const work = [
     stack: ["Node.js", "WebSocket", "STT", "VAD", "Pusher", "Audio Processing"],
     icon: "AudioLines",
     scene: "stt",
+    caseStudy: {
+      context:
+        "Emergency calls arrive as phone audio. Agents needed to read what the caller was saying, in their own language, while the call was still going on.",
+      role: "Built the Node.js bridge between the PBX and the STT server, from audio handling to the push to the agent's screen.",
+      flow: [
+        { label: "PBX", detail: "live call stream" },
+        { label: "Node.js bridge", detail: "noise cancel, resample 8 → 16 kHz, voice detection" },
+        { label: "STT server", detail: "transcription and translation" },
+        { label: "Pusher", detail: "live push" },
+        { label: "Agent screen", detail: "transcript during the call" },
+      ],
+      results: [
+        { value: "< 1s", label: "from speech to transcript on the screen" },
+        { value: "2", label: "separate voice detectors: agent and citizen" },
+        { value: "8 → 16", label: "kHz resampling for the chosen model" },
+      ],
+    },
   },
   {
     id: "erss",
@@ -50,5 +83,21 @@ export const work = [
     stack: ["React.js", "Node.js", "Leaflet", "WebSocket", "Pusher", "GIS"],
     icon: "Navigation",
     scene: "erss",
+    caseStudy: {
+      context:
+        "Telangana Police dispatchers handle SOS alerts, calls and incidents all at once, so the screens had to stay current without anyone refreshing them.",
+      role: "Built the React.js dispatch workflows, the Leaflet vehicle and station maps, and the live event flows behind them.",
+      flow: [
+        { label: "SOS and calls", detail: "alerts, vehicles, transcripts" },
+        { label: "Pusher / WebSocket", detail: "live events" },
+        { label: "React.js CAD screens", detail: "assignment and live incidents" },
+        { label: "Leaflet map", detail: "vehicles and station geofences" },
+      ],
+      results: [
+        { value: "50", label: "operators working at the same time" },
+        { value: "700+", label: "stations with live geofencing" },
+        { value: "100-200", label: "active complaints on screen without slowing down" },
+      ],
+    },
   },
 ];

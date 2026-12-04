@@ -48,6 +48,25 @@
       content="Real-time and geospatial web applications with React.js and Node.js."
     />
     <meta property="og:type" content="website" />
+    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Sai Ram, Software Developer - real-time and geospatial web applications" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Sai Ram - Software Developer" />
+    <meta name="twitter:image" content="/og-image.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Sai Ram",
+        "jobTitle": "Software Developer",
+        "email": "mailto:sairam.webdev@gmail.com",
+        "address": { "@type": "PostalAddress", "addressLocality": "Hyderabad", "addressCountry": "IN" },
+        "knowsAbout": ["React.js", "Node.js", "Express.js", "WebSocket", "Leaflet", "Real-time systems"],
+        "sameAs": ["https://www.linkedin.com/in/sairamsagar", "https://www.github.com/sai-ram-sagar"]
+      }
+    </script>
     <style>
       html[data-boot] #root {
         opacity: 0 !important;
@@ -57,24 +76,15 @@
       html[data-boot][data-palette="spiderman"] body {
         background: #000 !important;
       }
-      html[data-boot][data-palette="spiderman"] #boot {
-        opacity: 0 !important;
-      }
       /* Batman opens on Gotham night for the same reason */
       html[data-boot][data-palette="batman"],
       html[data-boot][data-palette="batman"] body {
         background: #05060a !important;
       }
-      html[data-boot][data-palette="batman"] #boot {
-        opacity: 0 !important;
-      }
       /* One Piece opens on deep ocean navy */
       html[data-boot][data-palette="onepiece"],
       html[data-boot][data-palette="onepiece"] body {
         background: #030a14 !important;
-      }
-      html[data-boot][data-palette="onepiece"] #boot {
-        opacity: 0 !important;
       }
       /* self-contained: this has to render before the stylesheet is parsed */
       #boot {
@@ -85,6 +95,16 @@
       }
       #root:not(:empty) ~ #boot {
         display: none;
+      }
+      /* the dark palettes open on their own night colour, so the placeholder uses it too */
+      html[data-boot][data-palette="spiderman"] #boot { background: #000; }
+      html[data-boot][data-palette="batman"] #boot { background: #05060a; }
+      html[data-boot][data-palette="onepiece"] #boot { background: #030a14; }
+      @keyframes boot-pulse {
+        50% { opacity: 0.55; }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        #boot span { animation: boot-pulse 1.4s ease-in-out infinite; }
       }
       #boot span {
         display: block;

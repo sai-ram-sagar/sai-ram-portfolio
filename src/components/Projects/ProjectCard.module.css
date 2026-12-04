@@ -705,3 +705,22 @@
 :global(html[data-palette="onepiece"]) .folder:hover .front {
   transform: none !important;
 }
+
+/* parallax inside the poster: the portrait, the paper's stains and the banner shift at
+   different depths as the pointer crosses the card, so the picture looks set into the paper */
+:global(html[data-palette="onepiece"]) .image {
+  scale: 1.07;
+  translate: calc(var(--nx, 0) * -7px) calc(var(--ny, 0) * -5px);
+  transition: translate 0.25s ease-out;
+}
+
+:global(html[data-palette="onepiece"]) .paper {
+  translate: calc(var(--nx, 0) * 9px) calc(var(--ny, 0) * 7px);
+  scale: 1.04;
+  transition: translate 0.25s ease-out;
+}
+
+:global(html[data-palette="onepiece"]) .banner {
+  translate: calc(var(--nx, 0) * 4px) calc(var(--ny, 0) * 3px);
+  transition: translate 0.25s ease-out;
+}

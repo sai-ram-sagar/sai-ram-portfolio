@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { getImageUrl } from "../../utils";
 import { useImageReady } from "../../hooks/useImageReady";
+import { Placeholder } from "../ui/Placeholder";
 import { usePointerSpotlight } from "../../hooks/usePointerSpotlight";
 import styles from "./ProjectCard.module.css";
 
@@ -23,7 +24,8 @@ export const ProjectCard = ({
   delay = 0,
   active = false,
 }) => {
-  const { ready, imageProps } = useImageReady();
+  const imageUrl = getImageUrl(imageSrc);
+  const { ready, failed, imageProps } = useImageReady(imageUrl);
   const { ref, onPointerMove } = usePointerSpotlight();
   const number = String(index + 1).padStart(2, "0");
 
@@ -50,14 +52,18 @@ export const ProjectCard = ({
 
         <div className={styles.sheet}>
           {!ready && <span className={`skeleton ${styles.sheetSkeleton}`} aria-hidden="true" />}
+          {failed ? (
+            <Placeholder kind="project" label={`${title} preview unavailable`} />
+          ) : (
           <img
             className={`${styles.image} ${ready ? styles.imageReady : ""}`}
-            src={getImageUrl(imageSrc)}
+            src={imageUrl}
             alt={`Screenshot of the ${title} web app`}
             loading="lazy"
             decoding="async"
             {...imageProps}
           />
+          )}
           <span className={styles.stamp} aria-hidden="true">
             Live
           </span>
